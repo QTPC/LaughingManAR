@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laughing Man AR — Ghost in the Shell</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+
+    <div id="loading">🚗 Loading AI model, please wait...</div>
+
+    <div class="container" id="main-container">
+        <!-- Hidden video stream (source for canvas rendering) -->
+        <video id="video" autoplay muted playsinline></video>
+
+        <!-- Main canvas: renders mirrored camera feed + glitch effect -->
+        <canvas id="overlay"></canvas>
+
+        <!-- Laughing Man SVG overlays (one <img> per detected face) -->
+        <div id="faces-container"></div>
+
+        <!-- CCTV filter overlay (hidden by default) -->
+        <div id="cctv-overlay" class="hidden">
+            <div class="scanlines"></div>
+            <div class="vignette"></div>
+            <div class="cctv-hud">
+                <span class="rec-dot"></span>
+                <span class="rec-text">REC</span>
+                <span id="cctv-timestamp" class="cctv-timestamp"></span>
+            </div>
+            <div class="cctv-camid">CAM-01</div>
+        </div>
+    </div>
+
+    <!-- CCTV filter toggle button -->
+    <button id="cctv-toggle" title="Toggle CCTV filter">
+        <span class="btn-icon">📹</span>
+        <span class="btn-label">CCTV</span>
+    </button>
+
+</body>
+</html>
